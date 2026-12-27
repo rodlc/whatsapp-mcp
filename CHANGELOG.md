@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- **Prototype: WhatsApp draft sync.** `POST /api/drafts` (`chat_jid`, `text`) sends a `DraftMessageSync` peer message to the user's own phone, never to the chat's contact, so that the text appears as an unsent draft in that chat; an empty `text` clears the draft. `GET /api/drafts/status` reads WhatsApp's `enable_sync_for_draft_messages` setting (code 29314) for the account, and a draft sync received from another device is logged with its chat and length, never its text. Not yet verified against a live phone. The `whatsmeow` pin moves to `v0.0.0-20261222190848-64f7de68a738` (2026-12-22); the diff was reviewed per SECURITY.md item 6: scheduled-message metadata, minor fixes and dependency bumps, no new network call, no session-store migration.
+
 ## [0.5.1] - 2026-10-07
 
 ### Fixed

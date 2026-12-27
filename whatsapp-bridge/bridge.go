@@ -233,6 +233,7 @@ func (b *Bridge) IsConnected() bool {
 func (b *Bridge) handleEvent(raw interface{}) {
 	switch evt := raw.(type) {
 	case *events.Message:
+		b.logDraftSync(evt.Message.GetProtocolMessage().GetDraftMessageSync())
 		b.onMessage(evt)
 	// A message that fails to DECRYPT never becomes an events.Message —
 	// whatsmeow dispatches this and returns. Without this case the bridge wrote
